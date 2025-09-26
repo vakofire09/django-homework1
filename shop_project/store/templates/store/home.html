@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+</head>
+<body>
+    <h1>Categories</h1>
+<ul>
+  {% for category in categories %}
+    <li>
+      <a href="{% url 'category_detail' category.pk %}">{{ category.name }}</a> 
+      ({{ category.products.count }} products)
+    </li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'discounted_products' %}">See discounted products</a>
+
+</body>
+</html>

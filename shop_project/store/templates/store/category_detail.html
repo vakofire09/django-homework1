@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>category</title>
+</head>
+<body>
+    <h2>Products in {{ category.name }}</h2>
+<ul>
+  {% for product in products %}
+    <li>
+      <a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a> - ${{ product.price }}
+      {% if product.discount %} <b>(Discounted!)</b> {% endif %}
+    </li>
+  {% empty %}
+    <li>No products in this category.</li>
+  {% endfor %}
+</ul>
+<a href="{% url 'home' %}">Back to categories</a>
+
+</body>
+</html>
